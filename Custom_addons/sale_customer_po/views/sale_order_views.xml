@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_customer_po" model="ir.ui.view">
+        <field name="name">sale.order.form.customer.po</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Customer PO in the header, under the customer -->
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="customer_po" placeholder="e.g. PO-2026-0145"/>
+            </xpath>
+            <!-- Product Reference column in the order lines -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='product_template_id']"
+                   position="after">
+                <field name="product_reference" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

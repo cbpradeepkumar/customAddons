@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Used by both the Quotation and the Sales Order PDF -->
+    <template id="report_saleorder_document_customer_po"
+              inherit_id="sale.report_saleorder_document">
+
+        <!-- Customer PO in the information block at the top -->
+        <xpath expr="//div[@id='informations']" position="inside">
+            <div t-if="doc.customer_po" class="col-auto col-3 mw-100 mb-2" name="informations_customer_po">
+                <strong>Customer PO:</strong>
+                <div t-field="doc.customer_po"/>
+            </div>
+        </xpath>
+
+        <!-- Product Reference column in the order lines table -->
+        <xpath expr="//th[@name='th_description']" position="after">
+            <th name="th_product_reference" class="text-start">Product Reference</th>
+        </xpath>
+        <xpath expr="//tr[@name='tr_product']/td[@name='td_product_name']" position="after">
+            <td name="td_product_reference">
+                <span t-field="line.product_reference"/>
+            </td>
+        </xpath>
+    </template>
+</odoo>
